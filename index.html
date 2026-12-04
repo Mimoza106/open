@@ -1,9 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-  <meta http-equiv="refresh" content="0; url=umnitsa://">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умница — вход в игру</title>
+    <style>
+        body {
+            background-color: #699289;
+            color: #E5ECEA;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+        .btn {
+            background-color: #E888B5;
+            color: #E5ECEA;
+            text-decoration: none;
+            padding: 16px 32px;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 24px;
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
-  <a href="umnitsa://">Нажмите сюда, чтобы открыть приложение</a>
+    <h1>УМНИЦА</h1>
+    <p>Открываем игровую комнату...</p>
+    <a id="open-btn" class="btn" href="#">ВОЙТИ В ИГРУ</a>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const room = params.get('room');
+        if (room) {
+            const deepLink = 'umnitsa://join?room=' + encodeURIComponent(room);
+            document.getElementById('open-btn').href = deepLink;
+            window.location.href = deepLink;
+        }
+    </script>
 </body>
 </html>
