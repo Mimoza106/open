@@ -17,6 +17,7 @@
             margin: 0;
             text-align: center;
             padding: 20px;
+            box-sizing: border-box;
         }
         .btn {
             background-color: #E888B5;
@@ -32,16 +33,30 @@
 </head>
 <body>
     <h1>УМНИЦА</h1>
-    <p>Открываем игровую комнату...</p>
+    <p id="status-text">Открываем игровую комнату...</p>
     <a id="open-btn" class="btn" href="#">ВОЙТИ В ИГРУ</a>
 
     <script>
         const params = new URLSearchParams(window.location.search);
         const room = params.get('room');
+        const btn = document.getElementById('open-btn');
+        const statusText = document.getElementById('status-text');
+
         if (room) {
-            const deepLink = 'umnitsa://join?room=' + encodeURIComponent(room);
-            document.getElementById('open-btn').href = deepLink;
-            window.location.href = deepLink;
+            const safeRoom = encodeURIComponent(room);
+            const customScheme = 'umnitsa://join?room=' + safeRoom;
+            const isAndroid = /Android/i.test(navigator.userAgent);
+
+            // На Android intent:// надёжнее срабатывает в Chrome и встроенных браузерах мессенджеров
+            const targetLink = isAndroid
+                ? 'intent://join?room=' + safeRoom + '#Intent;scheme=umnitsa;package=org.umnitsa.umnitsa;end'
+                : customScheme;
+
+            btn.href = targetLink;
+            window.location.replace(targetLink);
+        } else {
+            statusText.textContent = 'Ссылка приглашения недействительна.';
+            btn.style.display = 'none';
         }
     </script>
 </body>
