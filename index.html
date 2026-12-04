@@ -6,7 +6,7 @@
     <title>Умница — вход в игру</title>
     <meta property="og:title" content="Умница — приглашение в игру" />
     <meta property="og:description" content="Вас пригласили в игру! Нажмите, чтобы присоединиться к комнате." />
-    <meta property="og:image" content="https://mimoza106.github.io/open/presplash.png" />
+    <meta property="og:image" content="https://github.io" />
     <meta property="og:url" content="https://mimoza106.github.io/open/" />
     <meta property="og:type" content="website" />
     <style>
@@ -38,7 +38,7 @@
 </head>
 <body>
     <h1>УМНИЦА</h1>
-    <p id="status-text">Открываем игровую комнату...</p>
+    <p id="status-text">Нажмите кнопку ниже, чтобы войти в комнату</p>
     <a id="open-btn" class="btn" href="#">ВОЙТИ В ИГРУ</a>
 
     <script>
@@ -49,16 +49,14 @@
 
         if (room) {
             const safeRoom = encodeURIComponent(room);
-            const customScheme = 'umnitsa://join?room=' + safeRoom;
-            const isAndroid = /Android/i.test(navigator.userAgent);
+            const appLink = 'umnitsa://join?room=' + safeRoom;
 
-            // На Android intent:// надёжнее срабатывает в Chrome и встроенных браузерах мессенджеров
-            const targetLink = isAndroid
-                ? 'intent://join?room=' + safeRoom + '#Intent;scheme=umnitsa;package=org.umnitsa.umnitsa;end'
-                : customScheme;
+            btn.href = appLink;
 
-            btn.href = targetLink;
-            window.location.replace(targetLink);
+            // Используем прямую схему umnitsa:// через небольшую задержку — это не вызывает "Файл не найден"
+            setTimeout(() => {
+                window.location.href = appLink;
+            }, 300);
         } else {
             statusText.textContent = 'Ссылка приглашения недействительна.';
             btn.style.display = 'none';
