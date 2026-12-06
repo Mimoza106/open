@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "org.umnitsa.umnitsa",
+    "sha256_cert_fingerprints": [
+      "B8:6E:62:E6:60:35:47:6C:A9:8D:49:ED:9A:E7:CE:0C:26:38:30:BC:9E:ED:00:BB:47:49:D0:30:51:E6:81:7E"
+    ]
+  }
+}]
